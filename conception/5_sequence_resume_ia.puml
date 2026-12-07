@@ -1,0 +1,26 @@
+@startuml
+skinparam participantBackgroundColor #EEF7F1
+skinparam participantBorderColor #4F8A6B
+actor "Agent Municipal" as A
+boundary EcranAgent as EA
+control "assistant : AssistantGemini" as IA
+control "secours : AssistantRegles" as R
+control GestionSignalements as G
+participant "Service IA (Gemini)" as API <<externe>>
+
+A -> EA : clic « Résumé IA »
+EA -> IA : resumerPourAgent() [thread séparé]
+IA -> R : resumerPourAgent()
+R -> G : listerTous() puis trierParPriorite()
+G --> R : signalements triés
+R --> IA : données chiffrées (top 3, critiques, récurrences « Autre »)
+IA -> API : POST generateContent(prompt + données)
+alt réponse reçue (code 200)
+  API --> IA : texte rédigé par l'IA
+  IA --> EA : résumé IA
+else pas d'internet / clé invalide / quota
+  API --x IA : erreur
+  IA --> EA : « [Mode hors ligne] » + données chiffrées
+end
+EA --> A : fenêtre « Résumé IA »
+@enduml

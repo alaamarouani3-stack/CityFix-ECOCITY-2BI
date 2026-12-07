@@ -1,0 +1,49 @@
+@startuml
+skinparam participantBackgroundColor #EEF7F1
+skinparam participantBorderColor #4F8A6B
+skinparam sequenceLifeLineBorderColor #4F8A6B
+actor Citoyen
+boundary EcranCitoyen
+boundary EcranAgent
+control GestionSignalements as G
+entity "f : FuiteEau" as F
+actor "Agent Municipal" as Agent
+
+== Phase 1 : Déclaration ==
+Citoyen -> EcranCitoyen : remplir le formulaire + Envoyer
+EcranCitoyen -> F ** : new FuiteEau(titre, desc, lieu, citoyen, zoneSensible, debit)
+note right of F : statut = SOUMIS
+EcranCitoyen -> G : creerSignalement(f)
+G -> G : ajouter à la liste
+G -> F : getAuteur()
+note right of G : puis auteur.ajouterSignalement(f)
+EcranCitoyen --> Citoyen : "Signalement envoyé"
+
+== Phase 2 : Tri et prise en charge ==
+Agent -> EcranAgent : ouvrir le tableau de bord
+EcranAgent -> G : trierParPriorite(listerTous())
+loop pour chaque Signalement s
+  G -> F : calculerScorePriorite()
+  F --> G : score (0..100)
+end
+G --> EcranAgent : liste triée (score décroissant)
+Agent -> EcranAgent : sélectionner + "Prendre en charge"
+EcranAgent -> G : changerStatut(f, EN_COURS, agent, null)
+G -> F : demarrerTraitement(agent)
+F -> F : vérifier statut == SOUMIS\nstatut = EN_COURS
+G --> EcranAgent : tableau actualisé
+
+== Phase 3 : Clôture ou rejet ==
+alt intervention réalisée
+  Agent -> EcranAgent : "Clôturer"
+  EcranAgent -> G : changerStatut(f, RESOLU, agent, null)
+  G -> F : cloturer()
+  F -> F : vérifier statut == EN_COURS\nstatut = RESOLU
+else signalement non valable
+  Agent -> EcranAgent : "Rejeter" + motif
+  EcranAgent -> G : changerStatut(f, REJETE, agent, motif)
+  G -> F : rejeter(motif)
+  F -> F : statut = REJETE
+end
+G --> EcranAgent : compteurs mis à jour
+@enduml

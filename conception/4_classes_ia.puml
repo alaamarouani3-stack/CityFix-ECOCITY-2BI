@@ -1,0 +1,58 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #EEF7F1
+skinparam classBorderColor #4F8A6B
+
+package ia {
+  interface AssistantIA {
+    + {static} TYPES : String[]
+    + getNom() : String
+    + repondre(question : String, citoyen : Citoyen) : String
+    + suggererType(description : String) : String
+    + resumerPourAgent() : String
+  }
+  class AssistantRegles {
+    - motsCles : Map<String, String[]>
+    + repondre(question : String, citoyen : Citoyen) : String
+    + suggererType(description : String) : String
+    + resumerPourAgent() : String
+    ~ {static} normaliser(texte : String) : String
+  }
+  class AssistantGemini {
+    - cleApi : String
+    - modele : String
+    - http : HttpClient
+    + repondre(question : String, citoyen : Citoyen) : String
+    + suggererType(description : String) : String
+    + resumerPourAgent() : String
+    - appelerGemini(prompt : String) : String
+  }
+  class FabriqueAssistant <<utility>> {
+    + {static} creer(gestion : GestionSignalements, stats : StatistiquesService) : AssistantIA
+  }
+}
+package view {
+  class FenetreAssistant {
+    + afficher() : void
+    - envoyer(question : String) : void
+  }
+  class EcranCitoyen
+  class EcranAgent
+}
+package service {
+  class GestionSignalements
+  class StatistiquesService
+}
+
+AssistantIA <|.. AssistantRegles
+AssistantIA <|.. AssistantGemini
+AssistantGemini --> "1" AssistantRegles : secours
+AssistantRegles --> "1" GestionSignalements : lit
+AssistantRegles --> "1" StatistiquesService : lit
+AssistantGemini --> "1" GestionSignalements : lit
+FabriqueAssistant ..> AssistantIA : <<crée>>
+FenetreAssistant --> "1" AssistantIA
+EcranCitoyen --> "1" AssistantIA
+EcranAgent --> "1" AssistantIA
+EcranCitoyen ..> FenetreAssistant : ouvre
+@enduml

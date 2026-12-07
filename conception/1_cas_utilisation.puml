@@ -1,0 +1,49 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecaseBackgroundColor #EEF7F1
+skinparam usecaseBorderColor #4F8A6B
+skinparam actorBorderColor #2F5D46
+
+actor "Utilisateur" as U
+actor "Citoyen" as C
+actor "Agent Municipal" as A
+actor "Service IA (Gemini)" as IA <<secondaire>>
+C -|> U
+A -|> U
+
+rectangle "Système CityFix (ECOCITY)" {
+  usecase "S'authentifier" as UC_Auth
+  usecase "Déclarer un signalement" as UC_Create
+  usecase "Calculer le score de priorité" as UC_Calc
+  usecase "Suivre mes signalements" as UC_Track
+  usecase "Consulter la file priorisée" as UC_List
+  usecase "Filtrer par statut / catégorie" as UC_Filter
+  usecase "Prendre en charge un signalement" as UC_Assign
+  usecase "Clôturer un signalement" as UC_Close
+  usecase "Rejeter un signalement" as UC_Reject
+  usecase "Consulter les statistiques" as UC_Stats
+  usecase "Discuter avec l'assistant IA" as UC_Chat
+  usecase "Suggérer le type (IA)" as UC_Sugg
+  usecase "Générer un résumé IA" as UC_Resume
+}
+
+U --> UC_Auth
+C --> UC_Create
+C --> UC_Track
+A --> UC_List
+A --> UC_Assign
+A --> UC_Close
+A --> UC_Reject
+A --> UC_Stats
+C --> UC_Chat
+A --> UC_Resume
+UC_Chat -- IA
+UC_Sugg -- IA
+UC_Resume -- IA
+
+UC_Create ..> UC_Calc : <<include>>
+UC_List ..> UC_Calc : <<include>>
+UC_Filter ..> UC_List : <<extend>>
+UC_Sugg ..> UC_Create : <<extend>>
+@enduml
