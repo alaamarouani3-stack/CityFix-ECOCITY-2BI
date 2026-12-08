@@ -49,5 +49,4 @@ src/
 
 ## 2. Conception
 
-Le dossier `conception/` contient les scripts PlantUML (`.puml`), les images des 5 diagrammes
-et le cahier de conception PDF.
+Le dossier `conception/` contient les 5 diagrammes (réalisés avec draw.io), leur fichier source et le cahier de conception PDF.
