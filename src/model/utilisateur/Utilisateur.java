@@ -11,7 +11,7 @@ public abstract class Utilisateur {
     private final int id;
     private String nom;
     private String email;
-    private String motDePasse;
+    private final String motDePasse;
 
     public Utilisateur(String nom, String email, String motDePasse) {
         this.id = ++compteur;
