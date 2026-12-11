@@ -20,12 +20,12 @@ public abstract class Utilisateur {
         this.motDePasse = motDePasse;
     }
 
-    // Vérifie le mot de passe sans jamais l'exposer (pas de getter). */
+    // Vérifie le mot de passe sans jamais l'exposer (pas de getter).
     public boolean verifierMotDePasse(String saisie) {
         return motDePasse != null && motDePasse.equals(saisie);
     }
 
-    //Chaque sous-classe donne son role (redéfinie = polymorphisme). */
+    //Chaque sous-classe donne son role (redéfinie = polymorphisme).
     public abstract String getRole();
 
     // Getters / Setters avec contrôle
