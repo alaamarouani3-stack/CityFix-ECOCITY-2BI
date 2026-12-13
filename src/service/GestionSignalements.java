@@ -11,13 +11,10 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/**
- * Cœur applicatif : stocke les données en mémoire et applique les traitements.
- * Les écrans JavaFX passent TOUJOURS par cette classe (jamais de logique dans la vue).
- */
+
 public class GestionSignalements {
 
-    // Listes de types parents : elles contiennent des objets de sous-classes différentes
+
     private final List<Utilisateur> utilisateurs = new ArrayList<>();
     private final List<Signalement> signalements = new ArrayList<>();
 
@@ -27,10 +24,11 @@ public class GestionSignalements {
 
     // ===================== Utilisateurs =====================
 
-    /** Retourne l'utilisateur si email + mot de passe corrects, sinon null. */
+    /** si email et mot de passe sont corrects retourne utilisateur sinon null */
     public Utilisateur authentifier(String email, String motDePasse) {
         if (email == null) return null;
         for (Utilisateur u : utilisateurs) {
+            // l'email ignore la casse et les espaces autour
             if (u.getEmail().equalsIgnoreCase(email.trim()) && u.verifierMotDePasse(motDePasse)) {
                 return u;
             }
@@ -43,15 +41,17 @@ public class GestionSignalements {
     }
 
     public List<Utilisateur> getUtilisateurs() {
-        return new ArrayList<>(utilisateurs); // copie : protège la liste interne
+        //encapulsation la liste inter reste protege
+        return new ArrayList<>(utilisateurs);
     }
 
     // ===================== Signalements =====================
 
-    /** Enregistre un nouveau signalement et le rattache à son auteur. */
+    /** Enregistrement d'un nouveau signalement */
     public void creerSignalement(Signalement s) {
         if (s == null) throw new IllegalArgumentException("Signalement vide.");
         signalements.add(s);
+        //le signalement est aussi rattaché a son auteur
         s.getAuteur().ajouterSignalement(s);
     }
 
@@ -59,18 +59,19 @@ public class GestionSignalements {
         return new ArrayList<>(signalements);
     }
 
-    /** Signalements créés par un citoyen donné. */
+
     public List<Signalement> listerParCitoyen(Citoyen c) {
         List<Signalement> resultat = new ArrayList<>();
         for (Signalement s : signalements) {
+            //si le meme citoyen un signalement cree
             if (s.getAuteur() == c) resultat.add(s);
         }
         return resultat;
     }
 
     /**
-     * Trie du plus urgent au moins urgent.
-     * Polymorphisme : on manipule des Priorisable, chaque objet calcule son score à sa façon.
+     * retourne une copie trie du plus urgent au moins urgent.
+     * Polymorphisme : chaque type de signalement calcule son score à sa façon.
      */
     public List<Signalement> trierParPriorite(List<Signalement> liste) {
         List<Signalement> copie = new ArrayList<>(liste);
@@ -78,7 +79,7 @@ public class GestionSignalements {
         return copie;
     }
 
-    /** Filtre par statut (null = tous). */
+    /** un statut null == tous les status */
     public List<Signalement> filtrerParStatut(List<Signalement> liste, StatutSignalement statut) {
         if (statut == null) return new ArrayList<>(liste);
         List<Signalement> resultat = new ArrayList<>();
@@ -88,7 +89,7 @@ public class GestionSignalements {
         return resultat;
     }
 
-    /** Filtre par catégorie "Voirie" / "Environnement" (null = toutes). */
+    /** Filtre par catégorie ("Voirie" / "Environnement") || null = toutes. */
     public List<Signalement> filtrerParCategorie(List<Signalement> liste, String categorie) {
         if (categorie == null) return new ArrayList<>(liste);
         List<Signalement> resultat = new ArrayList<>();
@@ -100,8 +101,9 @@ public class GestionSignalements {
 
     /**
      * Change le statut via l'interface Traitable.
-     * Les règles (transitions autorisées) sont dans le modèle : une exception est levée si interdit.
-     */
+     * * Les règles de transition sont vérifiées par le modèle, qui lève une exception si interdit.
+     * Le paramètre agent sert au passage EN_COURS, le motif au rejet.
+     *      */
     public void changerStatut(Traitable t, StatutSignalement nouveau, AgentMunicipal agent, String motif) {
         switch (nouveau) {
             case EN_COURS -> t.demarrerTraitement(agent);
@@ -148,7 +150,8 @@ public class GestionSignalements {
         creerSignalement(new AutreIncident("Chien agressif", "Un chien errant aboie sur les passants",
                 "Jardin public", youssef, "Animal errant", 3));
 
-        // Quelques statuts variés pour la démo
+        // Quelques statuts variés pour la démonstaration
+        // Le signalement d'index 7 passe par EN_COURS puis RESOLU.
         changerStatut(signalements.get(1), StatutSignalement.EN_COURS, agent, null);
         changerStatut(signalements.get(7), StatutSignalement.EN_COURS, agent, null);
         changerStatut(signalements.get(7), StatutSignalement.RESOLU, agent, null);

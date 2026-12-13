@@ -11,7 +11,7 @@ import java.util.Map;
  * Calcule les indicateurs (KPI) affichés dans le tableau de bord de l'agent.
  */
 public class StatistiquesService {
-
+    // Composition : les données viennent de GestionSignalements, rien n'est stocké ici
     private final GestionSignalements gestion; // source des données
 
     public StatistiquesService(GestionSignalements gestion) {
@@ -28,17 +28,21 @@ public class StatistiquesService {
         return gestion.filtrerParStatut(gestion.listerTous(), statut).size();
     }
 
-    /** Pourcentage de signalements résolus (0 si aucun). */
+    /** Taux de résolution en pourcentage, calculé sur tous les signalements (rejetés compris). */
     public double calculerTauxResolution() {
         int total = compterTotal();
+        // Évite la division par zéro
         if (total == 0) return 0;
+        // 100.0 force un calcul en nombres décimaux
         return compterParStatut(StatutSignalement.RESOLU) * 100.0 / total;
     }
 
     /** Nombre de signalements par catégorie (Voirie / Environnement). */
     public Map<String, Integer> compterParCategorie() {
+        // LinkedHashMap conserve l'ordre d'insertion des catégories
         Map<String, Integer> resultat = new LinkedHashMap<>();
         for (Signalement s : gestion.listerTous()) {
+            // merge : initialise à 1, sinon ajoute 1
             resultat.merge(s.getCategorie(), 1, Integer::sum);
         }
         return resultat;
