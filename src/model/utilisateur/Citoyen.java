@@ -19,7 +19,7 @@ public class Citoyen extends Utilisateur {
         this.quartier = quartier;
     }
 
-    /** Ajoute un signalement à l'historique du citoyen. */
+    // Ajoute un signalement à l'historique du citoyen.
     public void ajouterSignalement(Signalement s) {
         if (s != null && !signalementsCrees.contains(s)) {
             signalementsCrees.add(s);
@@ -35,7 +35,7 @@ public class Citoyen extends Utilisateur {
 
     public void setQuartier(String quartier) { this.quartier = quartier; }
 
-    /** Liste en lecture seule : on ne peut pas la modifier de l'extérieur. */
+    // Liste en lecture seule : on ne peut pas la modifier de l'extérieur.
     public List<Signalement> getSignalementsCrees() {
         return Collections.unmodifiableList(signalementsCrees);
     }

@@ -2,9 +2,8 @@ package model.signalement;
 
 import model.utilisateur.Citoyen;
 
-/**
- * Niveau 3 : fuite d'eau sur le réseau public.
- */
+//Niveau 3 : fuite d'eau sur le réseau public.
+
 public class FuiteEau extends SignalementEnvironnement {
 
     private double debitEstime; // en litres par minute
@@ -15,7 +14,7 @@ public class FuiteEau extends SignalementEnvironnement {
         setDebitEstime(debitEstime);
     }
 
-    /** 2 points par L/min : gaspillage d'eau = enjeu écologique fort. */
+    // 2 points par L/min : gaspillage d'eau = enjeu écologique fort.
     @Override
     public int calculerScorePriorite() {
         return borner(scoreBaseEnvironnement() + (int) (debitEstime * 2));

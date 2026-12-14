@@ -22,9 +22,9 @@ public class GestionSignalements {
         initialiserDonneesDemo();
     }
 
-    // ===================== Utilisateurs =====================
+    // Utilisateurs
 
-    /** si email et mot de passe sont corrects retourne utilisateur sinon null */
+    // si email et mot de passe sont corrects retourne utilisateur sinon null
     public Utilisateur authentifier(String email, String motDePasse) {
         if (email == null) return null;
         for (Utilisateur u : utilisateurs) {
@@ -45,9 +45,9 @@ public class GestionSignalements {
         return new ArrayList<>(utilisateurs);
     }
 
-    // ===================== Signalements =====================
+    // Signalements
 
-    /** Enregistrement d'un nouveau signalement */
+    // Enregistrement d'un nouveau signalement
     public void creerSignalement(Signalement s) {
         if (s == null) throw new IllegalArgumentException("Signalement vide.");
         signalements.add(s);
@@ -69,17 +69,16 @@ public class GestionSignalements {
         return resultat;
     }
 
-    /**
-     * retourne une copie trie du plus urgent au moins urgent.
-     * Polymorphisme : chaque type de signalement calcule son score à sa façon.
-     */
+    //retourne une copie trie du plus urgent au moins urgent.
+     // Polymorphisme : chaque type de signalement calcule son score à sa façon.
+
     public List<Signalement> trierParPriorite(List<Signalement> liste) {
         List<Signalement> copie = new ArrayList<>(liste);
         copie.sort(Comparator.comparingInt(Priorisable::calculerScorePriorite).reversed());
         return copie;
     }
 
-    /** un statut null == tous les status */
+    //un statut null == tous les status
     public List<Signalement> filtrerParStatut(List<Signalement> liste, StatutSignalement statut) {
         if (statut == null) return new ArrayList<>(liste);
         List<Signalement> resultat = new ArrayList<>();
@@ -89,7 +88,7 @@ public class GestionSignalements {
         return resultat;
     }
 
-    /** Filtre par catégorie ("Voirie" / "Environnement") || null = toutes. */
+    //Filtre par catégorie ("Voirie" / "Environnement") || null = toutes.
     public List<Signalement> filtrerParCategorie(List<Signalement> liste, String categorie) {
         if (categorie == null) return new ArrayList<>(liste);
         List<Signalement> resultat = new ArrayList<>();
@@ -99,11 +98,10 @@ public class GestionSignalements {
         return resultat;
     }
 
-    /**
-     * Change le statut via l'interface Traitable.
-     * * Les règles de transition sont vérifiées par le modèle, qui lève une exception si interdit.
-     * Le paramètre agent sert au passage EN_COURS, le motif au rejet.
-     *      */
+    //Change le statut via l'interface Traitable.
+     // Les règles de transition sont vérifiées par le modèle, qui lève une exception si interdit.
+     //Le paramètre agent sert au passage EN_COURS, le motif au rejet.
+
     public void changerStatut(Traitable t, StatutSignalement nouveau, AgentMunicipal agent, String motif) {
         switch (nouveau) {
             case EN_COURS -> t.demarrerTraitement(agent);
@@ -113,9 +111,8 @@ public class GestionSignalements {
         }
     }
 
-    // ===================== Données de démonstration =====================
-
-    /** Remplit l'application avec quelques comptes et incidents pour tester. */
+    //  Données de démonstration
+    // Remplit l'application avec quelques comptes et incidents pour tester.
     private void initialiserDonneesDemo() {
         Citoyen amira = new Citoyen("Amira Ben Ali", "amira@cityfix.tn", "1234", "El Menzah");
         Citoyen youssef = new Citoyen("Youssef Trabelsi", "youssef@cityfix.tn", "1234", "Lafayette");

@@ -15,11 +15,10 @@ import service.GestionSignalements;
 
 import java.util.function.Function;
 
-/**
- * Écran 2 : espace citoyen.
- * À gauche : formulaire dynamique de déclaration. À droite : tableau de suivi.
- * Bonus IA : bouton « Assistant IA » et suggestion automatique du type.
- */
+//Écran 2 : espace citoyen.
+//À gauche : formulaire dynamique de déclaration. À droite : tableau de suivi.
+//Bonus IA : bouton « Assistant IA » et suggestion automatique du type.
+
 public class EcranCitoyen {
 
     // Types proposés dans la liste déroulante (mêmes libellés que AssistantIA.TYPES)
@@ -58,7 +57,7 @@ public class EcranCitoyen {
         this.citoyen = citoyen;
     }
 
-    /** Construit l'écran complet. */
+    // Construit l'écran complet.
     public Parent getVue() {
         BorderPane racine = new BorderPane();
         racine.setTop(creerEntete());
@@ -71,7 +70,7 @@ public class EcranCitoyen {
         return racine;
     }
 
-    /** Bandeau du haut : bienvenue, assistant IA, déconnexion. */
+    // Bandeau du haut : bienvenue, assistant IA, déconnexion.
     private HBox creerEntete() {
         Label bienvenue = new Label("Bonjour " + citoyen.getNom() + "  ·  Quartier : " + citoyen.getQuartier());
         bienvenue.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;");
@@ -89,7 +88,7 @@ public class EcranCitoyen {
         return entete;
     }
 
-    /** Formulaire de déclaration (les champs s'adaptent au type choisi). */
+    //Formulaire de déclaration (les champs s'adaptent au type choisi).
     private VBox creerFormulaire() {
         Label titre = new Label("Nouveau signalement");
         titre.setStyle("-fx-font-size: 15px; -fx-font-weight: bold;");
@@ -129,7 +128,7 @@ public class EcranCitoyen {
         return form;
     }
 
-    /** Change les libellés et champs visibles selon le type sélectionné. */
+    // Change les libellés et champs visibles selon le type sélectionné.
     private void adapterFormulaire() {
         String type = choixType.getValue();
         boolean estVoirie = NID.equals(type) || ECLAIRAGE.equals(type) || MOBILIER.equals(type);
@@ -155,13 +154,13 @@ public class EcranCitoyen {
         else labelValeur.setText("Gravité estimée (1 à 5)");
     }
 
-    /** Montre ou cache un élément (sans laisser d'espace vide). */
+    // Montre ou cache un élément (sans laisser d'espace vide).
     private static void afficher(javafx.scene.Node n, boolean visible) {
         n.setVisible(visible);
         n.setManaged(visible);
     }
 
-    /** Demande à l'assistant IA le type correspondant à la description. */
+    // Demande à l'assistant IA le type correspondant à la description.
     private void suggererType() {
         String description = champDescription.getText();
         if (description == null || description.isBlank()) {
@@ -181,7 +180,7 @@ public class EcranCitoyen {
         t.start();
     }
 
-    /** Crée l'objet de la bonne sous-classe puis le confie au service. */
+    //Crée l'objet de la bonne sous-classe puis le confie au service.
     private void envoyer() {
         try {
             String t = champTitre.getText();
@@ -213,7 +212,7 @@ public class EcranCitoyen {
         }
     }
 
-    /** Tableau des signalements du citoyen connecté. */
+    // Tableau des signalements du citoyen connecté.
     private VBox creerTableau() {
         Label titre = new Label("Mes signalements");
         titre.setStyle("-fx-font-size: 15px; -fx-font-weight: bold;");
@@ -244,7 +243,7 @@ public class EcranCitoyen {
         return zone;
     }
 
-    /** Petit utilitaire : crée une colonne texte à partir d'une fonction. */
+    // Petit utilitaire : crée une colonne texte à partir d'une fonction.
     private TableColumn<Signalement, String> colonne(String nom, double largeur,
                                                      Function<Signalement, String> valeur) {
         TableColumn<Signalement, String> col = new TableColumn<>(nom);

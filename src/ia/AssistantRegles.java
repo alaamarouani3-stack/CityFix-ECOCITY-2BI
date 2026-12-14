@@ -41,7 +41,7 @@ public class AssistantRegles implements AssistantIA {
         return "Assistant CityFix (hors ligne)";
     }
 
-    // ===================== Assistant citoyen =====================
+    //  Assistant citoyen
 
     @Override
     public String repondre(String question, Citoyen citoyen) {
@@ -103,7 +103,7 @@ public class AssistantRegles implements AssistantIA {
         return meilleur;
     }
 
-    // ===================== Résumé agent =====================
+    //  Résumé agent
 
     @Override
     public String resumerPourAgent() {
@@ -140,7 +140,7 @@ public class AssistantRegles implements AssistantIA {
         return sb.toString();
     }
 
-    // ===================== Outils internes =====================
+    // Outils internes
 
     private String decrireSignalement(int id, Citoyen citoyen) {
         for (Signalement s : gestion.listerParCitoyen(citoyen)) {
@@ -176,7 +176,7 @@ public class AssistantRegles implements AssistantIA {
                 + "Un rejet arrive par exemple si le lieu est privé ou si l'incident est déjà signalé.";
     }
 
-    /** Minuscules + suppression des accents, pour comparer facilement. */
+    // Minuscules + suppression des accents, pour comparer facilement.
     static String normaliser(String texte) {
         if (texte == null) return "";
         String t = Normalizer.normalize(texte.toLowerCase(), Normalizer.Form.NFD);

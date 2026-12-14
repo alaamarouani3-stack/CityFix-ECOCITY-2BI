@@ -22,7 +22,7 @@ public class AgentMunicipal extends Utilisateur {
         this.serviceAffectation = serviceAffectation;
     }
 
-    /** Enregistre un signalement pris en charge par cet agent. */
+    // Enregistre un signalement pris en charge par cet agent.
     public void ajouterIntervention(Signalement s) {
         if (s != null && !interventions.contains(s)) {
             interventions.add(s);

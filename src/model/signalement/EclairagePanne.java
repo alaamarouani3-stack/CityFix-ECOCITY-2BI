@@ -2,9 +2,8 @@ package model.signalement;
 
 import model.utilisateur.Citoyen;
 
-/**
- * Niveau 3 : lampadaire(s) en panne.
- */
+//Niveau 3 : lampadaire(s) en panne.
+
 public class EclairagePanne extends SignalementVoirie {
 
     private int nombreLampadaires;
@@ -15,7 +14,7 @@ public class EclairagePanne extends SignalementVoirie {
         setNombreLampadaires(nombreLampadaires);
     }
 
-    /** 8 points par lampadaire éteint (zone sombre = risque d'insécurité). */
+    //8 points par lampadaire éteint (zone sombre = risque d'insécurité).
     @Override
     public int calculerScorePriorite() {
         return borner(scoreBaseVoirie() + nombreLampadaires * 8);

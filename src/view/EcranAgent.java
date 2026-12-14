@@ -19,11 +19,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
 
-/**
- * Écran 3 : tableau de bord de l'agent municipal.
- * Liste triée par urgence, filtres, actions de traitement et compteurs (KPI).
- * Bonus IA : bouton « Résumé IA » qui synthétise la situation.
- */
+//Écran 3 : tableau de bord de l'agent municipal.
+ // Liste triée par urgence, filtres, actions de traitement et compteurs (KPI).
+ // Bonus IA : bouton « Résumé IA » qui synthétise la situation.
+
 public class EcranAgent {
 
     private static final String TOUS = "Tous";
@@ -49,7 +48,7 @@ public class EcranAgent {
         this.agent = agent;
     }
 
-    /** Construit l'écran complet. */
+    // Construit l'écran complet.
     public Parent getVue() {
         VBox centre = new VBox(10, creerFiltres(), creerTableau(), creerActions(), message);
         centre.setPadding(new Insets(15));
@@ -63,7 +62,7 @@ public class EcranAgent {
         return racine;
     }
 
-    /** Bandeau du haut : nom de l'agent + déconnexion. */
+    //Bandeau du haut : nom de l'agent + déconnexion.
     private HBox creerEntete() {
         Label info = new Label("Agent : " + agent.getNom() + "  ·  " + agent.getMatricule()
                 + "  ·  " + agent.getServiceAffectation());
@@ -82,7 +81,7 @@ public class EcranAgent {
         return entete;
     }
 
-    /** Listes déroulantes de filtrage. */
+    // Listes déroulantes de filtrage.
     private HBox creerFiltres() {
         filtreStatut.getItems().add(TOUS);
         for (StatutSignalement st : StatutSignalement.values()) filtreStatut.getItems().add(st.getLibelle());
@@ -101,7 +100,7 @@ public class EcranAgent {
         return filtres;
     }
 
-    /** Tableau de tous les signalements. */
+    // Tableau de tous les signalements.
     private TableView<Signalement> creerTableau() {
         table.getColumns().add(colonne("Score", 60, s -> String.valueOf(s.calculerScorePriorite())));
         table.getColumns().add(colonne("Urgence", 85, Signalement::getNiveauUrgence));
@@ -129,7 +128,7 @@ public class EcranAgent {
         return table;
     }
 
-    /** Boutons d'action sur la ligne sélectionnée. */
+    // Boutons d'action sur la ligne sélectionnée.
     private HBox creerActions() {
         Button btnPrendre = new Button("Prendre en charge");
         Button btnCloturer = new Button("Clôturer (résolu)");
@@ -152,7 +151,8 @@ public class EcranAgent {
         return actions;
     }
 
-    /** Applique une action sur le signalement sélectionné. */    private void traiter(StatutSignalement nouveau, String motif) {
+    // Applique une action sur le signalement sélectionné.
+    private void traiter(StatutSignalement nouveau, String motif) {
         Signalement s = table.getSelectionModel().getSelectedItem();
         if (s == null) {
             afficherMessage("Sélectionnez d'abord un signalement.", true);
@@ -167,7 +167,7 @@ public class EcranAgent {
         }
     }
 
-    /** Recharge le tableau (filtres + tri) et les compteurs. */
+    // Recharge le tableau (filtres + tri) et les compteurs.
     private void rafraichir() {
         List<Signalement> liste = gestion.listerTous();
         liste = gestion.filtrerParStatut(liste, statutChoisi());
@@ -178,7 +178,7 @@ public class EcranAgent {
         mettreAJourCompteurs();
     }
 
-    /** Convertit le libellé choisi en valeur de l'enum (null = tous). */
+    // Convertit le libellé choisi en valeur de l'enum (null = tous).
     private StatutSignalement statutChoisi() {
         String choix = filtreStatut.getValue();
         for (StatutSignalement st : StatutSignalement.values()) {
@@ -187,7 +187,8 @@ public class EcranAgent {
         return null;
     }
 
-    /** Les compteurs portent sur tous les signalements, indépendamment des filtres. */    private void mettreAJourCompteurs() {
+    // Les compteurs portent sur tous les signalements, indépendamment des filtres.
+    private void mettreAJourCompteurs() {
         zoneCompteurs.getChildren().setAll(
                 carte("Total", String.valueOf(stats.compterTotal())),
                 carte("Soumis", String.valueOf(stats.compterParStatut(StatutSignalement.SOUMIS))),
@@ -203,7 +204,7 @@ public class EcranAgent {
         zoneCompteurs.setPadding(new Insets(12, 15, 0, 15));
     }
 
-    /** Crée une petite carte "valeur + libellé". */
+    // Crée une petite carte "valeur + libellé".
     private VBox carte(String libelle, String valeur) {
         Label v = new Label(valeur);
         v.setStyle("-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1f4e79;");
@@ -215,7 +216,7 @@ public class EcranAgent {
         return carte;
     }
 
-    /** Ouvre une fenêtre avec le résumé produit par l'assistant IA. */
+    // Ouvre une fenêtre avec le résumé produit par l'assistant IA.
     private void afficherResumeIA() {
         TextArea zone = new TextArea("Analyse en cours...");
         zone.setWrapText(true);
@@ -237,7 +238,7 @@ public class EcranAgent {
         t.start();
     }
 
-    /** Utilitaire : crée une colonne texte à partir d'une fonction. */
+    // Utilitaire : crée une colonne texte à partir d'une fonction.
     private TableColumn<Signalement, String> colonne(String nom, double largeur,
                                                      Function<Signalement, String> valeur) {
         TableColumn<Signalement, String> col = new TableColumn<>(nom);

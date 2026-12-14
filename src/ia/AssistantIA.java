@@ -9,21 +9,21 @@ import model.utilisateur.Citoyen;
  */
 public interface AssistantIA {
 
-    /** Libellés des types proposés dans le formulaire citoyen (doivent rester identiques). */
+    // Libellés des types proposés dans le formulaire citoyen (doivent rester identiques).
     String[] TYPES = {
             "Nid-de-poule", "Éclairage en panne", "Mobilier dégradé",
             "Fuite d'eau", "Dépôt sauvage", "Arbre tombé", "Autre incident"
     };
 
-    /** Nom affiché dans la fenêtre (ex : "Assistant hors ligne"). */
+    // Nom affiché dans la fenêtre (ex : "Assistant hors ligne").
     String getNom();
 
-    /** Répond à une question d'un citoyen (il peut parler de ses propres signalements). */
+    // Répond à une question d'un citoyen (il peut parler de ses propres signalements).
     String repondre(String question, Citoyen citoyen);
 
-    /** Propose un type d'incident (un des TYPES) à partir d'une description libre. */
+    // Propose un type d'incident (un des TYPES) à partir d'une description libre.
     String suggererType(String description);
 
-    /** Produit un résumé de la situation pour l'agent municipal. */
+    //Produit un résumé de la situation pour l'agent municipal.
     String resumerPourAgent();
 }

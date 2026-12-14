@@ -2,9 +2,8 @@ package model.signalement;
 
 import model.utilisateur.Citoyen;
 
-/**
- * Niveau 3 : arbre tombé ou menaçant de tomber.
- */
+//Niveau 3 : arbre tombé ou menaçant de tomber.
+
 public class ArbreTombe extends SignalementEnvironnement {
 
     private double hauteurEstimeeM;     // hauteur de l'arbre en mètres
@@ -17,7 +16,7 @@ public class ArbreTombe extends SignalementEnvironnement {
         this.bloqueCirculation = bloqueCirculation;
     }
 
-    /** 5 points par mètre de hauteur, et +35 si la circulation est bloquée. */
+    // 5 points par mètre de hauteur, et +35 si la circulation est bloquée.
     @Override
     public int calculerScorePriorite() {
         int score = scoreBaseEnvironnement() + (int) (hauteurEstimeeM * 5);

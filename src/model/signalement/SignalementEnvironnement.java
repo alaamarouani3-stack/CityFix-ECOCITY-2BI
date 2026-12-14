@@ -2,10 +2,9 @@ package model.signalement;
 
 import model.utilisateur.Citoyen;
 
-/**
- * Niveau 2 : incidents liés à l'environnement et à la salubrité.
- * Ajoute l'information "zone sensible" (près d'une école, d'un hôpital...).
- */
+//Niveau 2 : incidents liés à l'environnement et à la salubrité.
+ // Ajoute l'information "zone sensible" (près d'une école, d'un hôpital...).
+
 public abstract class SignalementEnvironnement extends Signalement {
 
     private boolean zoneSensible;
@@ -16,7 +15,7 @@ public abstract class SignalementEnvironnement extends Signalement {
         this.zoneSensible = zoneSensible;
     }
 
-    /** Score de base partagé par tout l'environnement. */
+    // Score de base partagé par tout l'environnement.
     protected int scoreBaseEnvironnement() {
         return (zoneSensible ? 25 : 10) + bonusAnciennete();
     }

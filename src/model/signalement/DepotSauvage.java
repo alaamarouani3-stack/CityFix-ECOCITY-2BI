@@ -2,9 +2,8 @@ package model.signalement;
 
 import model.utilisateur.Citoyen;
 
-/**
- * Niveau 3 : déchets abandonnés sur la voie publique.
- */
+//Niveau 3 : déchets abandonnés sur la voie publique.
+
 public class DepotSauvage extends SignalementEnvironnement {
 
     private double volumeM3;
@@ -17,7 +16,7 @@ public class DepotSauvage extends SignalementEnvironnement {
         this.dechetsToxiques = dechetsToxiques;
     }
 
-    /** 10 points par m3, et +40 si les déchets sont toxiques. */
+    // 10 points par m3, et +40 si les déchets sont toxiques.
     @Override
     public int calculerScorePriorite() {
         int score = scoreBaseEnvironnement() + (int) (volumeM3 * 10);

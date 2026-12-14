@@ -7,9 +7,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Calcule les indicateurs (KPI) affichés dans le tableau de bord de l'agent.
- */
+//Calcule les indicateurs (KPI) affichés dans le tableau de bord de l'agent.
+
 public class StatistiquesService {
     // Composition : les données viennent de GestionSignalements, rien n'est stocké ici
     private final GestionSignalements gestion; // source des données
@@ -18,17 +17,17 @@ public class StatistiquesService {
         this.gestion = gestion;
     }
 
-    /** Nombre total de signalements. */
+    // Nombre total de signalements.
     public int compterTotal() {
         return gestion.listerTous().size();
     }
 
-    /** Nombre de signalements ayant un statut donné. */
+    // Nombre de signalements ayant un statut donné.
     public int compterParStatut(StatutSignalement statut) {
         return gestion.filtrerParStatut(gestion.listerTous(), statut).size();
     }
 
-    /** Taux de résolution en pourcentage, calculé sur tous les signalements (rejetés compris). */
+    // Taux de résolution en pourcentage, calculé sur tous les signalements (rejetés compris).
     public double calculerTauxResolution() {
         int total = compterTotal();
         // Évite la division par zéro
@@ -37,7 +36,7 @@ public class StatistiquesService {
         return compterParStatut(StatutSignalement.RESOLU) * 100.0 / total;
     }
 
-    /** Nombre de signalements par catégorie (Voirie / Environnement). */
+    //Nombre de signalements par catégorie (Voirie / Environnement).
     public Map<String, Integer> compterParCategorie() {
         // LinkedHashMap conserve l'ordre d'insertion des catégories
         Map<String, Integer> resultat = new LinkedHashMap<>();
@@ -48,7 +47,7 @@ public class StatistiquesService {
         return resultat;
     }
 
-    /** Nombre d'urgences CRITIQUES (score >= 70) encore ouvertes. */
+    // Nombre d'urgences CRITIQUES (score >= 70) encore ouvertes.
     public int compterUrgencesCritiques() {
         int nb = 0;
         for (Signalement s : gestion.listerTous()) {
@@ -57,7 +56,7 @@ public class StatistiquesService {
         return nb;
     }
 
-    /** Moyenne des scores de priorité des signalements encore ouverts. */
+    // Moyenne des scores de priorité des signalements encore ouverts.
     public double calculerScoreMoyenOuverts() {
         List<Signalement> tous = gestion.listerTous();
         int somme = 0, nb = 0;

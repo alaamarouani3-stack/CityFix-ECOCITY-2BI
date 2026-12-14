@@ -1,8 +1,8 @@
 package model.signalement;
 
-/**
- * Les 4 états possibles d'un signalement.
- */
+
+ //Les 4 états possibles d'un signalement.
+
 public enum StatutSignalement {
     SOUMIS("Soumis"),
     EN_COURS("En cours"),
@@ -19,7 +19,7 @@ public enum StatutSignalement {
         return libelle;
     }
 
-    /** Un signalement est "fermé" s'il est résolu ou rejeté. */
+    // Un signalement est "fermé" s'il est résolu ou rejeté.
     public boolean estFerme() {
         return this == RESOLU || this == REJETE;
     }

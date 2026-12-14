@@ -8,11 +8,10 @@ import model.utilisateur.Citoyen;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-/**
- * Classe mère abstraite de tous les incidents (niveau 1 d'héritage).
- * Implémente les 2 interfaces : Priorisable et Traitable.
- * calculerScorePriorite() reste abstraite : chaque sous-classe la redéfinit.
- */
+//Classe mère abstraite de tous les incidents (niveau 1 d'héritage).
+ //Implémente les 2 interfaces : Priorisable et Traitable.
+ // calculerScorePriorite() reste abstraite : chaque sous-classe la redéfinit.
+
 public abstract class Signalement implements Priorisable, Traitable {
 
     private static int compteur = 0;
@@ -39,18 +38,18 @@ public abstract class Signalement implements Priorisable, Traitable {
         this.statut = StatutSignalement.SOUMIS; // statut initial
     }
 
-    // ----- Méthodes abstraites (redéfinies dans les sous-classes) -----
+    // Méthodes abstraites (redéfinies dans les sous-classes)
 
-    /** Nom du type d'incident, ex : "Nid-de-poule". */
+    // Nom du type d'incident, ex : "Nid-de-poule".
     public abstract String getTypeLabel();
 
-    /** Grande famille : "Voirie" ou "Environnement". */
+    //Grande famille : "Voirie" ou "Environnement".
     public abstract String getCategorie();
 
-    /** Résumé des attributs propres à la sous-classe (affiché dans les tableaux). */
+    // Résumé des attributs propres à la sous-classe (affiché dans les tableaux).
     public abstract String getDetails();
 
-    // ----- Implémentation de Traitable (règles de transition) -----
+    //  Implémentation de Traitable (règles de transition)
 
     @Override
     public void demarrerTraitement(AgentMunicipal agent) {
@@ -80,18 +79,18 @@ public abstract class Signalement implements Priorisable, Traitable {
         this.statut = StatutSignalement.REJETE;
     }
 
-    /** Petit bonus commun : +1 point par jour d'attente (max 10). */
+    // Petit bonus commun : +1 point par jour d'attente (max 10).
     protected int bonusAnciennete() {
         long jours = java.time.Duration.between(dateCreation, LocalDateTime.now()).toDays();
         return (int) Math.min(jours, 10);
     }
 
-    /** Garde un score entre 0 et 100. */
+    // Garde un score entre 0 et 100.
     protected static int borner(int score) {
         return Math.max(0, Math.min(100, score));
     }
 
-    // ----- Getters / Setters -----
+    // Getters / Setters
 
     public int getId() { return id; }
 

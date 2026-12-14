@@ -2,9 +2,8 @@ package model.signalement;
 
 import model.utilisateur.Citoyen;
 
-/**
- * Niveau 3 : mobilier urbain abîmé (banc, poubelle, abribus, panneau...).
- */
+//Niveau 3 : mobilier urbain abîmé (banc, poubelle, abribus, panneau...).
+
 public class MobilierDegrade extends SignalementVoirie {
 
     private int nombreElements;       // nombre d'éléments abîmés
@@ -17,7 +16,7 @@ public class MobilierDegrade extends SignalementVoirie {
         this.dangerPietons = dangerPietons;
     }
 
-    /** 6 points par élément abîmé, et +25 s'il présente un danger pour les piétons. */
+    //6 points par élément abîmé, et +25 s'il présente un danger pour les piétons.
     @Override
     public int calculerScorePriorite() {
         int score = scoreBaseVoirie() + nombreElements * 6;

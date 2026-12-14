@@ -93,9 +93,9 @@ public class AssistantGemini implements AssistantIA {
         }
     }
 
-    // ===================== Appel HTTP =====================
+    //  Appel HTTP
 
-    /** Envoie le texte à Gemini et renvoie la réponse (lève une exception en cas d'échec). */
+    // Envoie le texte à Gemini et renvoie la réponse (lève une exception en cas d'échec).
     private String appelerGemini(String prompt) throws Exception {
         String corps = "{\"contents\":[{\"parts\":[{\"text\":\"" + echapperJson(prompt) + "\"}]}]}";
         HttpRequest requete = HttpRequest.newBuilder()
@@ -111,7 +111,7 @@ public class AssistantGemini implements AssistantIA {
         return extraireTexte(reponse.body());
     }
 
-    /** Résumé texte d'une liste de signalements (une ligne par signalement). */
+    // Résumé texte d'une liste de signalements (une ligne par signalement).
     private String resumerSignalements(java.util.List<Signalement> liste) {
         if (liste.isEmpty()) return "(aucun)";
         StringBuilder sb = new StringBuilder();
@@ -125,7 +125,7 @@ public class AssistantGemini implements AssistantIA {
         return sb.toString();
     }
 
-    /** Protège les caractères spéciaux pour les mettre dans du JSON. */
+    // Protège les caractères spéciaux pour les mettre dans du JSON.
     private static String echapperJson(String s) {
         StringBuilder sb = new StringBuilder();
         for (char c : s.toCharArray()) {
@@ -141,7 +141,7 @@ public class AssistantGemini implements AssistantIA {
         return sb.toString();
     }
 
-    /** Récupère le premier champ "text" de la réponse JSON (lecture simple, sans librairie). */
+    // Récupère le premier champ "text" de la réponse JSON (lecture simple, sans librairie).
     private static String extraireTexte(String json) {
         int i = json.indexOf("\"text\"");
         if (i < 0) throw new IllegalStateException("Réponse vide");
@@ -166,7 +166,7 @@ public class AssistantGemini implements AssistantIA {
         return sb.toString().trim();
     }
 
-    /** Pour affichage/débogage : liste des types gérés. */
+    //Pour affichage/débogage : liste des types gérés.
     @Override
     public String toString() {
         return getNom() + " " + Arrays.toString(TYPES);
