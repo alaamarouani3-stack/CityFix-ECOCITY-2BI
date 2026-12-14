@@ -50,3 +50,15 @@ src/
 ## 2. Conception
 
 Le dossier `conception/` contient les 5 diagrammes (réalisés avec draw.io), leur fichier source et le cahier de conception PDF.
+
+
+
+Périmètre et perspectives. Cette version couvre l'ensemble des besoins décrits dans notre cahier de conception : connexion,
+déclaration d'incidents de 7 types, calcul de priorité, cycle de vie des statuts avec règles de transition, tri, filtres,
+statistiques et assistant IA. Nous avons volontairement limité le périmètre pour rester fidèles au cahier déposé et nous concentrer
+sur la maîtrise de la POO (héritage, interfaces, polymorphisme, encapsulation, exceptions).
+
+Évolutions envisagées : inscription des citoyens, profil modifiable avec changement de mot de passe,
+notifications lors des changements de statut, sauvegarde des données dans un fichier ou une base de données,
+hachage des mots de passe, tests unitaires. L'architecture en couches permet de les ajouter sans modifier l'existant :
+une classe Notification, des méthodes dans GestionSignalements, de nouveaux écrans.
