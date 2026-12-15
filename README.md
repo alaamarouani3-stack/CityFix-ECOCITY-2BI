@@ -52,6 +52,28 @@ src/
 Le dossier `conception/` contient les 5 diagrammes (réalisés avec draw.io), leur fichier source et le cahier de conception PDF.
 
 
+## Lancer l'application
+
+Prérequis : Java 21 ou plus et le SDK JavaFX (https://openjfx.io).
+
+1. Ouvrir le dossier dans IntelliJ IDEA.
+2. Ajouter JavaFX : File > Project Structure > Libraries > + > Java,
+   choisir le dossier lib du SDK JavaFX.
+3. Lancer la classe Lanceur (flèche verte à côté de main).
+
+Si une erreur « JavaFX runtime components are missing » apparaît, ajouter dans
+Run > Edit Configurations > VM options :
+--module-path "chemin\vers\javafx-sdk\lib" --add-modules javafx.controls
+
+Comptes de test :
+- Citoyen : amira@cityfix.tn / 1234
+- Citoyen : youssef@cityfix.tn / 1234
+- Agent : agent@cityfix.tn / admin
+
+Assistant IA (facultatif) : copier config.example.properties en
+config.properties et renseigner gemini.cle. Sans clé, l'assistant
+fonctionne hors ligne.
+
 
 Périmètre et perspectives. Cette version couvre l'ensemble des besoins décrits dans notre cahier de conception : connexion,
 déclaration d'incidents de 7 types, calcul de priorité, cycle de vie des statuts avec règles de transition, tri, filtres,
